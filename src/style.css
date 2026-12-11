@@ -1,0 +1,865 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f0fdf4;
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+}
+
+#app {
+  max-width: 750px;
+  margin: auto;
+  padding: 30px;
+}
+
+h1 {
+  text-align: center;
+  color: #16a34a;
+  margin-bottom: 25px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+/* เลือกช่วงเวลา */
+.period-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  border-left: 5px solid #16a34a;
+}
+
+.period-card select {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.period-note {
+  color: #6b7280;
+  font-size: 13px;
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+
+/* ยอดเงินคงเหลือ */
+.balance-card {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.balance-card p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.balance-card h2 {
+  font-size: 32px;
+  margin: 12px 0 0;
+}
+
+/* รายรับและรายจ่าย */
+.summary-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+}
+
+.summary-card p {
+  margin-top: 0;
+}
+
+.summary-card h2 {
+  margin-bottom: 0;
+}
+
+.income {
+  border-left: 5px solid #16a34a;
+}
+
+.income h2 {
+  color: #16a34a;
+}
+
+.expense {
+  border-left: 5px solid #ef4444;
+}
+
+.expense h2 {
+  color: #ef4444;
+}
+
+/* กราฟแท่ง */
+.chart-card,
+.category-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.chart-card h2,
+.category-card h2 {
+  margin-bottom: 25px;
+}
+
+.chart-row {
+  margin-bottom: 22px;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.chart-background {
+  width: 100%;
+  height: 18px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.income-bar {
+  background: #16a34a;
+}
+
+.expense-bar {
+  background: #ef4444;
+}
+
+.chart-note {
+  text-align: center;
+  color: #6b7280;
+  font-size: 13px;
+  margin: 20px 0 0;
+}
+
+/* สรุปหมวดหมู่รายจ่าย */
+.category-row {
+  margin-bottom: 20px;
+}
+
+.category-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.category-label strong {
+  color: #374151;
+}
+
+.category-background {
+  width: 100%;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.category-bar {
+  height: 100%;
+  background: #16a34a;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* กราฟวงกลม */
+.pie-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.pie-card h2 {
+  margin-bottom: 10px;
+}
+
+.pie-description {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.pie-chart {
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  border-radius: 50%;
+  margin: 0 auto 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+}
+
+.pie-center {
+  width: 125px;
+  height: 125px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+}
+
+.pie-center span {
+  color: #6b7280;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.pie-center strong {
+  color: #15803d;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pie-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+
+.pie-color {
+  width: 13px;
+  height: 13px;
+  min-width: 13px;
+  border-radius: 4px;
+}
+
+.pie-name {
+  flex: 1;
+}
+
+.pie-legend-item strong {
+  text-align: right;
+  font-size: 12px;
+  color: #374151;
+}
+
+/* เป้าหมายการออมเงิน */
+.savings-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  border-top: 5px solid #16a34a;
+}
+
+.savings-card h2 {
+  color: #15803d;
+  margin-bottom: 10px;
+}
+
+.savings-description {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.savings-form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.savings-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+#savings-goal-button {
+  padding: 12px 15px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#savings-goal-button:hover {
+  background: #15803d;
+}
+
+.savings-progress {
+  margin-top: 15px;
+}
+
+.savings-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.savings-progress-label strong {
+  color: #16a34a;
+}
+
+.savings-progress-background {
+  width: 100%;
+  height: 18px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.savings-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, #15803d);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.savings-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.savings-details div {
+  background: #f0fdf4;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.savings-details span {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.savings-details strong {
+  color: #15803d;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.savings-message {
+  text-align: center;
+  color: #15803d;
+  background: #f0fdf4;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin: 18px 0 0;
+  line-height: 1.6;
+}
+
+/* แบบฟอร์มและประวัติ */
+.form-card,
+.history-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+/* ป้ายชื่อช่องกรอก */
+.field-label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* ช่องกรอกข้อมูล */
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+
+/* ปุ่มบันทึก */
+#save-button {
+  width: 100%;
+  padding: 13px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#save-button:hover {
+  background: #15803d;
+}
+
+/* ปุ่มยกเลิก */
+#cancel-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #6b7280;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#cancel-button[hidden] {
+  display: none;
+}
+
+/* ช่องค้นหา */
+#search {
+  border: 2px solid #bbf7d0;
+  outline: none;
+}
+
+#search:focus {
+  border-color: #16a34a;
+}
+
+/* จำนวนผลลัพธ์ */
+.result-count {
+  color: #6b7280;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+/* ช่องกรอง */
+#filter {
+  max-width: 250px;
+  cursor: pointer;
+}
+
+/* รายการแต่ละรายการ */
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: #f9fafb;
+  border-left: 5px solid #d1d5db;
+}
+
+.income-item {
+  border-left-color: #16a34a;
+}
+
+.expense-item {
+  border-left-color: #ef4444;
+}
+
+.transaction-information {
+  flex: 1;
+  min-width: 100px;
+}
+
+.transaction-name {
+  font-weight: bold;
+}
+
+.transaction-category {
+  color: #16a34a;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.transaction-date {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 4px 0 0;
+}
+
+.income-item strong {
+  color: #16a34a;
+}
+
+.expense-item strong {
+  color: #ef4444;
+}
+
+/* ปุ่มแก้ไข */
+.edit-button {
+  padding: 7px 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-button:hover {
+  background: #1d4ed8;
+}
+
+/* ปุ่มลบ */
+.delete-button {
+  padding: 7px 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #dc2626;
+}
+
+/* ข้อความเมื่อไม่มีรายการ */
+.empty-message {
+  text-align: center;
+  color: #9ca3af;
+  padding: 20px;
+}
+
+/* รองรับมือถือ */
+@media (max-width: 600px) {
+  #app {
+    padding: 15px;
+  }
+
+  .summary-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 15px;
+  }
+
+  .summary-card h2 {
+    font-size: 18px;
+  }
+
+  .form-card,
+  .history-card,
+  .chart-card,
+  .category-card,
+  .period-card,
+  .savings-card,
+  .pie-card {
+    padding: 18px;
+  }
+
+  .transaction-item {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .transaction-item strong {
+    font-size: 14px;
+  }
+
+  .chart-label,
+  .category-label {
+    font-size: 13px;
+  }
+
+  .savings-form {
+    flex-direction: column;
+  }
+
+  #savings-goal-button {
+    width: 100%;
+  }
+
+  .savings-details {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .savings-details strong {
+    font-size: 14px;
+  }
+
+  .pie-chart {
+    width: 210px;
+    height: 210px;
+  }
+
+  .pie-center {
+    width: 115px;
+    height: 115px;
+  }
+
+  .pie-legend-item {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ==============================
+   ระบบงบประมาณรายเดือน
+============================== */
+
+.budget-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.budget-card h2 {
+  color: #15803d;
+  margin-bottom: 10px;
+}
+
+.budget-description,
+.budget-note {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.budget-form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.budget-form select,
+.budget-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+#budget-save-button {
+  padding: 12px 15px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#budget-save-button:hover {
+  background: #15803d;
+}
+
+.budget-item {
+  background: #f9fafb;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.budget-item-heading,
+.budget-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.budget-normal {
+  color: #16a34a;
+  font-size: 13px;
+}
+
+.budget-warning {
+  color: #d97706;
+  font-size: 13px;
+}
+
+.budget-over {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.budget-details {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.budget-progress-background {
+  width: 100%;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.budget-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #16a34a;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.budget-bar-warning {
+  background: #f59e0b;
+}
+
+.budget-bar-over {
+  background: #ef4444;
+}
+
+.budget-percentage {
+  text-align: right;
+  font-size: 13px;
+  color: #6b7280;
+  margin: 8px 0;
+}
+
+.budget-delete-button {
+  padding: 7px 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.budget-delete-button:hover {
+  background: #dc2626;
+}
+
+/* ==============================
+   ระบบสำรองและส่งออกข้อมูล
+============================== */
+
+.backup-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  border-top: 5px solid #16a34a;
+}
+
+.backup-card h2 {
+  color: #15803d;
+  margin-bottom: 10px;
+}
+
+.backup-description {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.backup-button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.backup-button:hover {
+  background: #15803d;
+}
+
+.restore-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.restore-section input[type="file"] {
+  background: #f9fafb;
+}
+
+.restore-button {
+  background: #2563eb;
+}
+
+.restore-button:hover {
+  background: #1d4ed8;
+}
+
+.backup-warning {
+  color: #b45309;
+  background: #fffbeb;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+/* รองรับมือถือ */
+@media (max-width: 600px) {
+  .budget-card,
+  .backup-card {
+    padding: 18px;
+  }
+
+  .budget-form {
+    flex-direction: column;
+  }
+
+  .budget-form select,
+  .budget-form input,
+  #budget-save-button {
+    width: 100%;
+  }
+
+  .budget-item-heading,
+  .budget-details {
+    flex-wrap: wrap;
+  }
+}
